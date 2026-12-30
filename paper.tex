@@ -1,0 +1,132 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\ri}{\operatorname{ri}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\co}{\preceq_{\mathrm{cx}}}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\SSM}{\mathcal S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\NWZ}{Nutz, Wang and Zhang\xspace}
+\newcommand{\sectiontitle}[1]{\section{#1}}
+\newcommand{\AW}{\mathcal{AW}_1}
+\title[Sticky processes on the original filtration]{Martingale approximation of sticky processes\\ on the original filtration}
+\author{Zhouding Liu}
+\date{Preliminary Research Draft, December 31, 2026}
+\keywords{Sticky process, equivalent measure, martingale approximation, conditional small ball}
+\begin{document}
+\begin{abstract}
+R\'asonyi and Sayit asked whether their expected uniform approximation of a sticky c\`adl\`ag process by a martingale requires an independent Brownian motion. For this estimate the martingale can remain constant at the initial price. We construct an equivalent probability with bounded density under which the loss is small even conditionally on initial information. If the initial value is integrable, a different choice preserves the initial law. The proof uses stickiness only at time zero.
+\end{abstract}
+\maketitle
+
+\section{The loss under an equivalent measure}
+Let $S$ be an adapted $\R^d$-valued c\`adl\`ag process on a filtered probability space $(\Omega,\mathcal F,(\mathcal F_t)_{0\le t\le T},\Pp)$ satisfying the usual conditions, with $T<\infty$. A sticky process has the property that for every stopping time $\tau\le T$ and every strictly positive $\mathcal F_\tau$-measurable radius $\kappa$,
+\[
+ \Pp\left(\sup_{\tau\le t\le T}|S_t-S_\tau|<\kappa
+       \,\middle|\,\mathcal F_\tau\right)>0\qquad\text{a.s.}
+\]
+In \cite[Theorem 4.1, equation (5), and Remark 4.4 in the preprint]{RS}, R\'asonyi and Sayit obtain an approximation in expected loss on an enlarged filtration and ask whether the independent Brownian motion can be omitted. The expectation in their bound is evaluated under the same equivalent probability that makes the approximating process a martingale. This leaves room to place most of the probability on paths that stay near their initial values.
+
+\begin{theorem}\label{t:main}
+Put $D=\sup_{0\le t\le T}|S_t-S_0|$ and suppose
+\begin{equation}\label{e:ball}
+ \Pp(D<\delta\mid\mathcal F_0)>0\quad\text{a.s. for each }\delta>0 .
+\end{equation}
+Let $g:[0,\infty)\to[0,\infty)$ be finite, Borel and continuous at zero, with $g(0)=0$. For every $\chi>0$ there is a probability $Q\sim\Pp$ with bounded density such that $M_t=S_0$ is a uniformly integrable $Q$-martingale on the original filtration and
+\begin{equation}\label{e:loss}
+ \E_Q\!\left[g\!\left(\sup_{0\le t\le T}|S_t-M_t|\right)
+                \,\middle|\,\mathcal F_0\right]<\chi\quad\text{a.s.}
+\end{equation}
+If $S_0\in L^1(\Pp)$, one may instead require $Q=\Pp$ on $\mathcal F_0$, dropping the bounded density requirement.
+\end{theorem}
+
+A sticky $S$ satisfies \eqref{e:ball}. Every finite convex $g$ in the question satisfies the required continuity, since $0\le g(x)\le xg(1)$ for $0\le x\le1$. Taking expectations in \eqref{e:loss} gives the desired estimate.
+
+\begin{proof}
+The variable $D$ is finite by the path assumption and measurable by taking the supremum over a countable dense set together with $T$. Set $G=g(D)$. Choose $\delta>0$ with $g(x)<\chi/4$ on $[0,\delta)$ and put $A=\{D<\delta\}$. Define
+\[
+ p=\Pp(A\mid\mathcal F_0),\qquad
+ Z=\frac1{1+G},\qquad a=\E[Z\mid\mathcal F_0].
+\]
+Both $p$ and $a$ are strictly positive almost surely. The two densities $\ind_A/p$ and $Z/a$ have conditional expectation one. Only the latter is necessarily strictly positive, and it satisfies
+\[
+ \E[(Z/a)G\mid\mathcal F_0]\le 1/a .
+\]
+Take $\eta=\min\{1/2,\chi a/4\}$ and
+\[
+ q=(1-\eta)\frac{\ind_A}{p}+\eta\frac{Z}{a}.
+\]
+Then $q>0$, $\E[q\mid\mathcal F_0]=1$ and $\E[qG\mid\mathcal F_0]\le\chi/2$.
+
+For any strictly positive $\mathcal F_0$-measurable $r$ with $\E r=1$, the density $rq$ defines an equivalent probability $Q$ and
+\[
+ \E_Q[G\mid\mathcal F_0]=\E[qG\mid\mathcal F_0],
+ \qquad \E_Q |S_0|=\E[r|S_0|].
+\]
+If $S_0$ is integrable we may therefore take $r=1$ to preserve $\Pp$ on $\mathcal F_0$. To secure bounded density for an arbitrary finite $S_0$, observe that $q\le p^{-1}+a^{-1}$. Set
+\[
+ R=(1+|S_0|+p^{-1}+a^{-1})^{-1},\qquad r=R/\E R .
+\]
+Now $rq$ and $r|S_0|$ are bounded by $1/\E R$. In either construction $M$ is constant in time and integrable under $Q$, proving the result.
+\end{proof}
+
+\section{The unconditional criterion}
+The role of the change of measure can be quantified without stickiness. Let $\mathcal Q$ consist of all $Q\sim\Pp$ with $dQ/d\Pp$ bounded and $S_0\in L^1(Q)$. Each such $Q$ has finite relative entropy with respect to $\Pp$.
+
+\begin{proposition}
+For every finite nonnegative random variable $H$,
+\[
+ \inf_{Q\in\mathcal Q}\E_Q H=\operatorname*{ess\,inf}_{\Pp} H .
+\]
+Consequently the constant approximation $M_t=S_0$ gives arbitrarily small expected uniform distance under measures in $\mathcal Q$ exactly when $\Pp(D<\delta)>0$ for every $\delta>0$.
+\end{proposition}
+\begin{proof}
+Write $h=\operatorname*{ess\,inf}_{\Pp} H$. Given $\eps>0$, the event $B=\{H<h+\eps/2,\ |S_0|\le n\}$ has positive probability for some $n$. The probability $Q_0$ with density proportional to $(1+|S_0|+H)^{-1}$ belongs to $\mathcal Q$ and integrates $H$. For sufficiently small $\alpha>0$ the mixture
+\[
+ (1-\alpha)\Pp(\,\cdot\mid B)+\alpha Q_0
+\]
+belongs to $\mathcal Q$ and gives expectation below $h+\eps$. The lower bound follows by equivalence. Apply the identity to $H=D$.
+\end{proof}
+
+This argument imposes neither closeness of $Q$ to $\Pp$ nor equality of terminal values. The distinction matters already for $S_t=0$ before $T$ and $S_T$ uniform on $[0,1]$ in its natural filtration, as in \cite[Example 4.2 in the preprint]{RS}. Under $\Pp$, any martingale starting at zero has expected terminal absolute error at least $1/2$. The theorem allows the mass of that terminal distribution to concentrate near zero. Almost sure uniform approximation and approximation under a prescribed probability are separate questions.
+
+\begin{thebibliography}{9}
+\bibitem{RS} M. R\'asonyi and H. Sayit, \emph{Sticky processes, local and true martingales}, Bernoulli \textbf{24} (2018), 2752--2775. Preprint \href{https://arxiv.org/abs/1509.08280}{arXiv:1509.08280}.
+\end{thebibliography}
+\end{document}
